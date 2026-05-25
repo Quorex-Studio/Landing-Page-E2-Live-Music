@@ -141,8 +141,69 @@ h2.s-title em{font-family:'Dancing Script',cursive;font-style:normal;background:
 .rep-d{font-family:'Outfit',sans-serif;font-size:0.95rem;font-weight:300;color:var(--dim);line-height:1.6;}
 
 /* ── RIDER ── */
-#rider{padding:80px 0;}
-.rider-intro{margin-bottom:50px;}
+#rider{padding:80px 0;position:relative;}
+.rider-intro{margin-bottom:40px;}
+
+/* Tabs */
+.rider-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rider-tabs::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  background: rgba(15, 15, 26, 0.6);
+  border: 1px solid var(--border);
+  color: var(--dim);
+  padding: 12px 24px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+.tab-btn:hover {
+  border-color: rgba(79, 195, 247, 0.4);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, rgba(79,195,247,0.15), rgba(155,107,255,0.15));
+  border-color: var(--blue);
+  color: var(--blue);
+  box-shadow: 0 0 15px rgba(79,195,247,0.2);
+}
+
+/* Tab content behavior */
+.tab-content {
+  display: none;
+}
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.tab-content.active {
+  display: block;
+  animation: fadeInSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
 .rider-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .rider-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px 28px;transition:border-color 0.3s, transform 0.3s;}
 .rider-card:hover{border-color:rgba(155,107,255,0.25);transform:translateY(-4px);}
@@ -152,6 +213,217 @@ h2.s-title em{font-family:'Dancing Script',cursive;font-style:normal;background:
 .rider-ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
 .rider-ul li{font-family:'Outfit',sans-serif;font-size:0.95rem;font-weight:300;color:var(--dim);line-height:1.5;display:flex;align-items:flex-start;gap:12px;}
 .rider-ul li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--purple);margin-top:8px;flex-shrink:0;}
+
+/* Tables styling */
+.rider-table-container {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  margin-bottom: 30px;
+}
+.rider-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+.rider-table th {
+  background: rgba(15, 15, 26, 0.9);
+  padding: 16px 24px;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  color: var(--blue);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--border);
+}
+.rider-table td {
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  color: var(--dim);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+}
+.rider-table tr:last-child td { border-bottom: none; }
+.rider-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+}
+.chan-badge {
+  background: rgba(79, 195, 247, 0.1);
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+  min-width: 65px;
+  text-align: center;
+}
+.aux-badge {
+  background: rgba(224, 64, 251, 0.1);
+  border: 1px solid var(--pink);
+  color: var(--pink);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+  min-width: 65px;
+  text-align: center;
+}
+
+/* Stage Plot styling */
+.stage-plot-container {
+  background: #05050b;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.8);
+}
+.stage-floor {
+  background: radial-gradient(ellipse at center, rgba(15, 15, 26, 0.9) 0%, #08080f 100%);
+  border: 1px solid rgba(155, 107, 255, 0.2);
+  border-radius: 12px;
+  min-height: 480px;
+  padding: 50px 20px 30px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 60px;
+}
+.stage-floor::before {
+  content: 'ESCENARIO / TARIMA';
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  color: rgba(255,255,255,0.15);
+}
+.stage-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+.stage-row.back { border-bottom: 1px dashed rgba(255,255,255,0.05); padding-bottom: 40px; }
+.stage-performer {
+  background: rgba(15, 15, 26, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+.stage-performer:hover,
+.stage-performer.popover-active {
+  border-color: var(--blue);
+  box-shadow: 0 0 20px rgba(79, 195, 247, 0.25);
+  transform: translateY(-5px);
+}
+.stage-performer.leader {
+  border-color: var(--purple);
+  background: linear-gradient(135deg, rgba(15,15,26,0.9), rgba(155,107,255,0.05));
+}
+.stage-performer.leader:hover,
+.stage-performer.leader.popover-active {
+  border-color: var(--pink);
+  box-shadow: 0 0 25px rgba(224, 64, 251, 0.3);
+}
+.perf-icon { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
+.perf-icon svg { width: 28px; height: 28px; color: var(--blue); }
+.stage-performer.leader .perf-icon svg { color: var(--pink); }
+.perf-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-align: center;
+  font-weight: 600;
+}
+.perf-details {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.perf-badge {
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+}
+.perf-badge.in { background: rgba(79, 195, 247, 0.12); color: var(--blue); border: 1px solid rgba(79, 195, 247, 0.2); }
+.perf-badge.out { background: rgba(224, 64, 251, 0.12); color: var(--pink); border: 1px solid rgba(224, 64, 251, 0.2); }
+
+/* Interactive Performer Popover/Tooltip */
+.perf-popover {
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: #0c0c16;
+  border: 1px solid var(--blue);
+  border-radius: 12px;
+  padding: 16px;
+  width: 220px;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.stage-performer:hover .perf-popover,
+.stage-performer.popover-active .perf-popover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+.stage-performer.leader .perf-popover { border-color: var(--pink); }
+.pop-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+  text-transform: uppercase;
+  text-align: left;
+}
+.pop-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-bottom: 6px;
+  color: var(--dim);
+  font-family: 'Outfit', sans-serif;
+}
+.pop-line strong { color: var(--text); font-weight: 400; text-align: right; }
+
 .rider-note{margin-top:40px;padding:24px 32px;border-radius:12px;background:rgba(79,195,247,0.05);border:1px solid var(--blue);}
 .rider-note p{font-family:'Outfit',sans-serif;font-size:1rem;font-weight:300;color:var(--dim);line-height:1.6;}
 .rider-note strong{color:var(--blue);font-weight:500;}
@@ -161,13 +433,20 @@ h2.s-title em{font-family:'Dancing Script',cursive;font-style:normal;background:
 .contact-glow{position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(79,195,247,0.05), transparent 60%);pointer-events:none;z-index:0;}
 .contacto-content{position:relative;z-index:1;}
 .cta-title{font-family:'Dancing Script',cursive;font-size:clamp(3rem,8vw,6rem);line-height:1;margin-bottom:16px;color:var(--text);}
-.contact-box{display:inline-flex;flex-direction:column;align-items:center;gap:16px;padding:50px 80px;border:1px solid var(--blue);background:rgba(15,15,26,0.5);border-radius:16px;position:relative;margin-top:40px;}
+.contact-box{display:inline-flex;flex-direction:column;align-items:center;gap:16px;padding:50px;border:1px solid var(--blue);background:rgba(15,15,26,0.5);border-radius:16px;position:relative;margin-top:40px;width:100%;max-width:850px;}
 .contact-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--blue),transparent);}
-.c-label{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.3em;color:var(--blue);text-transform:uppercase;}
-.c-name{font-family:'Dancing Script',cursive;font-size:2.5rem;font-weight:600;color:var(--text);}
-.c-number{font-family:'Cinzel',serif;font-size:1.4rem;letter-spacing:0.1em;color:var(--text);}
-.btn-wa{display:inline-flex;align-items:center;gap:10px;padding:14px 36px;background:rgba(37,211,102,0.08);border:1px solid var(--green);color:#25d166;text-decoration:none;font-family:'Outfit',sans-serif;font-size:0.9rem;font-weight:500;letter-spacing:0.05em;border-radius:8px;margin-top:16px;transition:background 0.3s, border-color 0.3s;}
+.contact-people{display:flex;justify-content:center;gap:48px;width:100%;margin-bottom:16px;}
+.contact-person{display:flex;flex-direction:column;align-items:center;flex:1;}
+.c-label{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.3em;color:var(--blue);text-transform:uppercase;margin-bottom:8px;}
+.c-name{font-family:'Dancing Script',cursive;font-size:2.5rem;font-weight:600;color:var(--text);margin-bottom:4px;}
+.c-number{font-family:'Cinzel',serif;font-size:1.3rem;letter-spacing:0.1em;color:var(--text);margin-bottom:16px;}
+.btn-wa{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:rgba(37,211,102,0.08);border:1px solid var(--green);color:#25d166;text-decoration:none;font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:500;letter-spacing:0.05em;border-radius:8px;transition:background 0.3s, border-color 0.3s;white-space:nowrap;}
 .btn-wa:hover{background:rgba(37,211,102,0.15);border-color:#25d166;}
+
+@media(max-width:768px){
+  .contact-box{padding:40px 20px;}
+  .contact-people{flex-direction:column;gap:40px;}
+}
 
 .socials{display:flex;gap:16px;margin-top:24px;justify-content:center;}
 .soc-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 28px;border:1px solid var(--dim);border-radius:8px;color:var(--dim);text-decoration:none;font-family:'Outfit',sans-serif;font-size:0.9rem;font-weight:400;transition:all 0.3s;}
@@ -527,127 +806,367 @@ footer a:not(.f-logo):hover{color:var(--blue);}
           <path d="M48 28 v 12 m -6 8 l 6 -8 l 6 8" stroke="#4fc3f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div class="rep-h">Música Bailable</div>
-        <div class="rep-d">Merengue, cumbia y todo lo que mueve a cualquier pista</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="rider">
+      <section id="rider">
   <div class="container">
     <div class="section-tag reveal">Rider Técnico</div>
     <h2 class="s-title reveal">Lo que <em>necesitamos</em></h2>
     <div class="rider-intro reveal">
-      <p class="s-desc">Estos son los requerimientos técnicos para garantizar un show de calidad profesional. El contratante debe proveer o coordinar estos elementos con anticipación.</p>
+      <p class="s-desc">Estos son los requerimientos técnicos oficiales y la distribución en tarima para garantizar un show de calidad profesional.</p>
     </div>
     
-    <div class="rider-grid">
-      <!-- Sonido -->
-      <div class="rider-card reveal">
-        <div class="rider-icon">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
-            <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
-          </svg>
+    <div class="rider-tabs reveal">
+      <button class="tab-btn active" data-tab="req-generales">Requerimientos</button>
+      <button class="tab-btn" data-tab="req-stageplot">Ubicación en Tarima</button>
+      <button class="tab-btn" data-tab="req-inputs">Input List</button>
+      <button class="tab-btn" data-tab="req-outputs">Output List</button>
+    </div>
+
+    <!-- TAB: Requerimientos Generales -->
+    <div class="tab-content active" id="req-generales">
+      <div class="rider-grid">
+        <!-- Consola -->
+        <div class="rider-card reveal">
+          <div class="rider-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="3" width="20" height="18" rx="2"/>
+              <line x1="6" y1="8" x2="6" y2="16"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="18" y1="8" x2="18" y2="16"/>
+              <circle cx="6" cy="12" r="1.5" fill="currentColor"/>
+              <circle cx="12" cy="10" r="1.5" fill="currentColor"/>
+              <circle cx="18" cy="14" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="rider-h">Consola de Mezcla</div>
+          <ul class="rider-ul">
+            <li>Consola digital de al menos 24 canales de entrada</li>
+            <li>Mínimo de 08 canales de salida auxiliares (independientes de LR Master)</li>
+            <li>Procesadores de efectos integrados de calidad profesional</li>
+          </ul>
         </div>
-        <div class="rider-h">Sonido PA</div>
-        <ul class="rider-ul">
-          <li>Sistema de PA profesional acorde al aforo del evento</li>
-          <li>Consola de mezclas mínimo 24 canales con procesador de efectos</li>
-          <li>Monitores de piso (mínimo 6 envíos independientes)</li>
-          <li>Subwoofers para refuerzo de bajos frecuencias</li>
-          <li>Técnico de sonido en vivo durante el show</li>
-        </ul>
+        <!-- Monitoreo -->
+        <div class="rider-card reveal">
+          <div class="rider-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+            </svg>
+          </div>
+          <div class="rider-h">Monitoreo & Side Field</div>
+          <ul class="rider-ul">
+            <li>Monitoreo de piso y de side field de alta potencia</li>
+            <li>Capacidad en decibelios (dB) suficientes para cubrir el escenario</li>
+            <li>Mezclas de monitoreo independientes según la lista de salidas</li>
+          </ul>
+        </div>
+        <!-- Parales -->
+        <div class="rider-card reveal">
+          <div class="rider-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="6" r="3"/>
+              <path d="M12 9v13M9 22h6M12 12l6-4M18 8l2-3M12 15l-6-4M6 11l-2-3"/>
+            </svg>
+          </div>
+          <div class="rider-h">Parales & Soportes</div>
+          <ul class="rider-ul">
+            <li>Todos los parales de micrófonos deben ser tipo BOOM (con brazo)</li>
+            <li>Soportes estables y robustos para percusión y metales</li>
+            <li>Soporte estable para teclado (preferiblemente doble nivel)</li>
+          </ul>
+        </div>
+        <!-- Microfonía -->
+        <div class="rider-card reveal">
+          <div class="rider-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2a3 3 0 013 3v7a3 3 0 01-6 0V5a3 3 0 013-3z"/>
+              <path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3M8 22h8"/>
+            </svg>
+          </div>
+          <div class="rider-h">Microfonía & DI</div>
+          <ul class="rider-ul">
+            <li>Voces principales: Shure SM58 o Sennheiser E835</li>
+            <li>Batería acústica: Al menos 01 kit de micrófonos marca Shure</li>
+            <li>Cajas directas (DI) de alta calidad para bajo y piano</li>
+          </ul>
+        </div>
+        <!-- In-Ears -->
+        <div class="rider-card reveal">
+          <div class="rider-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="10" r="8"/>
+              <circle cx="12" cy="10" r="3"/>
+              <path d="M12 2v2M12 18v2M2 12h2M18 12h2"/>
+            </svg>
+          </div>
+          <div class="rider-h">Sistemas In-Ear</div>
+          <ul class="rider-ul">
+            <li>Uso coordinado de sistemas In-Ear (AUX 3 al 9)</li>
+            <li>Acuerdo previo proveedor/orquesta según disponibilidad de equipos</li>
+            <li>La orquesta puede complementar con sus propios receptores</li>
+          </ul>
+        </div>
+        <!-- Logística -->
+        <div class="rider-card reveal">
+          <div class="rider-icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <div class="rider-h">Logística & Tarima</div>
+          <ul class="rider-ul">
+            <li>Espacio mínimo sugerido de tarima de 8m × 6m (altura 0.6m)</li>
+            <li>Puntos de corriente AC 110V independientes en escenario</li>
+            <li>Acceso para prueba de sonido al menos 2 horas antes</li>
+          </ul>
+        </div>
       </div>
-      <!-- Micrófonos -->
-      <div class="rider-card reveal">
-        <div class="rider-icon">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 2a3 3 0 013 3v7a3 3 0 01-6 0V5a3 3 0 013-3z"/>
-            <path d="M19 10v2a7 7 0 01-14 0v-2M12 19v3M8 22h8"/>
-          </svg>
+    </div>
+
+    <!-- TAB: Ubicación en Tarima -->
+    <div class="tab-content" id="req-stageplot">
+      <div class="stage-plot-container">
+        <div class="stage-floor">
+          <!-- Back Row -->
+          <div class="stage-row back">
+            <!-- Metales -->
+            <div class="stage-performer">
+              <div class="perf-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 24h20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M28 24c0-4 4-8 8-8v16c-4 0-8-4-8-8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="perf-name">Metales</div>
+              <div class="perf-details">
+                <span class="perf-badge in">CH 14-16</span>
+                <span class="perf-badge out">AUX 6</span>
+              </div>
+              <div class="perf-popover">
+                <div class="pop-title">Sección de Metales</div>
+                <div class="pop-line">Instrumentos: <strong>Trompeta, Saxo, Trombón</strong></div>
+                <div class="pop-line">Canales Input: <strong>14, 15, 16</strong></div>
+                <div class="pop-line">Micrófonos: <strong>Shure SM57</strong></div>
+                <div class="pop-line">Monitoreo In-Ear: <strong>AUX 6</strong></div>
+                <div class="pop-line">Monitoreo Stand: <strong>AUX 2 (Side Field)</strong></div>
+              </div>
+            </div>
+
+            <!-- Batería -->
+            <div class="stage-performer">
+              <div class="perf-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="24" cy="30" rx="13" ry="6.5" stroke="currentColor" stroke-width="2.5"/>
+                  <ellipse cx="14" cy="21" rx="6.5" ry="3.5" stroke="currentColor" stroke-width="2"/>
+                  <ellipse cx="34" cy="21" rx="6.5" ry="3.5" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="perf-name">Batería</div>
+              <div class="perf-details">
+                <span class="perf-badge in">CH 1-6</span>
+                <span class="perf-badge out">AUX 7</span>
+              </div>
+              <div class="perf-popover">
+                <div class="pop-title">Batería Acústica</div>
+                <div class="pop-line">Componentes: <strong>Bombo, Caja, HH, Toms, Over</strong></div>
+                <div class="pop-line">Canales Input: <strong>1, 2, 3, 4, 5, 6</strong></div>
+                <div class="pop-line">Micrófonos: <strong>Kit Shure</strong></div>
+                <div class="pop-line">Monitoreo: <strong>AUX 7 (In-Ear P1)</strong></div>
+              </div>
+            </div>
+
+            <!-- Percusión -->
+            <div class="stage-performer">
+              <div class="perf-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="14" width="12" height="24" rx="6" stroke="currentColor" stroke-width="2.5"/>
+                  <ellipse cx="14" cy="14" rx="6" ry="3" stroke="currentColor" stroke-width="2"/>
+                  <rect x="28" y="18" width="12" height="20" rx="6" stroke="currentColor" stroke-width="2.5"/>
+                  <ellipse cx="34" cy="18" rx="6" ry="3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="perf-name">Percusión</div>
+              <div class="perf-details">
+                <span class="perf-badge in">CH 7-10,17</span>
+                <span class="perf-badge out">AUX 5</span>
+              </div>
+              <div class="perf-popover">
+                <div class="pop-title">Timbal & Congas</div>
+                <div class="pop-line">Componentes: <strong>Timbal, Conga H/L</strong></div>
+                <div class="pop-line">Canales Input: <strong>7, 8, 9, 10, 17 (TB)</strong></div>
+                <div class="pop-line">Micrófonos: <strong>Condensador, SM57, SM58</strong></div>
+                <div class="pop-line">Monitoreo In-Ear: <strong>AUX 5</strong></div>
+              </div>
+            </div>
+
+            <!-- Piano -->
+            <div class="stage-performer">
+              <div class="perf-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="12" width="36" height="24" rx="3" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M6 28h36" stroke="currentColor" stroke-width="2"/>
+                  <rect x="12" y="12" width="5" height="14" rx="2" fill="currentColor" fill-opacity=".6"/>
+                  <rect x="20" y="12" width="5" height="14" rx="2" fill="currentColor" fill-opacity=".6"/>
+                  <rect x="31" y="12" width="5" height="14" rx="2" fill="currentColor" fill-opacity=".6"/>
+                </svg>
+              </div>
+              <div class="perf-name">Piano</div>
+              <div class="perf-details">
+                <span class="perf-badge in">CH 12</span>
+                <span class="perf-badge out">AUX 5</span>
+              </div>
+              <div class="perf-popover">
+                <div class="pop-title">Piano / Teclado</div>
+                <div class="pop-line">Instrumento: <strong>Teclado / Sintetizador</strong></div>
+                <div class="pop-line">Canal Input: <strong>12</strong></div>
+                <div class="pop-line">Conexión: <strong>Caja Directa (DI)</strong></div>
+                <div class="pop-line">Monitoreo In-Ear: <strong>AUX 5</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Front Row -->
+          <div class="stage-row front">
+            <!-- Guitarra -->
+            <div class="stage-performer">
+              <div class="perf-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M30 8h4l2 4-4 3-4-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M28 11L20 26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <ellipse cx="17" cy="31" rx="8" ry="6" stroke="currentColor" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <div class="perf-name">Guitarra</div>
+              <div class="perf-details">
+                <span class="perf-badge in">CH 13</span>
+                <span class="perf-badge out">AUX 8</span>
+              </div>
+              <div class="perf-popover">
+                <div class="pop-title">Guitarra</div>
+                <div class="pop-line">Instrumento: <strong>Guitarra Eléctrica / Acú.</strong></div>
+                <div class="pop-line">Canal Input: <strong>13</strong></div>
+                <div class="pop-line">Conexión: <strong>Línea XLR</strong></div>
+                <div class="pop-line">Monitoreo In-Ear: <strong>AUX 8</strong></div>
+              </div>
+            </div>
+
+            <!-- Voces -->
+            <div class="stage-performer leader">
+              <div class="perf-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="24" cy="15" r="8" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M12 40c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M24 30v4M21 34h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="perf-name">Voces & Coros</div>
+              <div class="perf-details">
+                <span class="perf-badge in">CH 18-21</span>
+                <span class="perf-badge out">AUX 1,3,4</span>
+              </div>
+              <div class="perf-popover">
+                <div class="pop-title">Frente de Voces</div>
+                <div class="pop-line">Cantantes: <strong>Voz Líder + 2 Coros + Coro Bajo</strong></div>
+                <div class="pop-line">Canales Input: <strong>18, 19, 20, 21</strong></div>
+                <div class="pop-line">Micrófonos: <strong>Shure SM58 / E835</strong></div>
+                <div class="pop-line">Monitoreo In-Ear: <strong>AUX 3, AUX 4</strong></div>
+                <div class="pop-line">Monitoreo Piso: <strong>AUX 1 (Front)</strong></div>
+              </div>
+            </div>
+
+            <!-- Bajo -->
+            <div class="stage-performer">
+              <div class="perf-icon">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M28 8h4l2 4-4 2-4-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M26 11L14 36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <ellipse cx="13" cy="37" rx="7" ry="5" stroke="currentColor" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <div class="perf-name">Bajo</div>
+              <div class="perf-details">
+                <span class="perf-badge in">CH 11</span>
+                <span class="perf-badge out">AUX 9</span>
+              </div>
+              <div class="perf-popover">
+                <div class="pop-title">Bajo Eléctrico</div>
+                <div class="pop-line">Instrumento: <strong>Bajo Eléctrico 4/5 cuerdas</strong></div>
+                <div class="pop-line">Canal Input: <strong>11</strong></div>
+                <div class="pop-line">Conexión: <strong>Caja Directa (DI)</strong></div>
+                <div class="pop-line">Monitoreo In-Ear: <strong>AUX 9</strong></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="rider-h">Micrófonos</div>
-        <ul class="rider-ul">
-          <li>3 micrófonos vocales dinámicos (voces principales)</li>
-          <li>2 micrófonos de condensador para vientos y percusión menor</li>
-          <li>Micrófono para bombo, snare y toms (batería)</li>
-          <li>DI Box para bajo y teclado</li>
-          <li>Todos los cables XLR y soportes de micrófono incluidos</li>
-        </ul>
       </div>
-      <!-- Backline -->
-      <div class="rider-card reveal">
-        <div class="rider-icon">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="2" y="7" width="20" height="14" rx="2"/>
-            <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
-            <circle cx="12" cy="14" r="3"/>
-          </svg>
-        </div>
-        <div class="rider-h">Backline</div>
-        <ul class="rider-ul">
-          <li>Amplificador de bajo (mínimo 300W)</li>
-          <li>Amplificador de guitarra eléctrica</li>
-          <li>Batería acústica completa (si la orquesta no lleva la propia)</li>
-          <li>Soporte de teclado estable (doble nivel preferiblemente)</li>
-          <li>Regleta de corriente eléctrica para cada músico</li>
-        </ul>
+    </div>
+
+    <!-- TAB: Input List -->
+    <div class="tab-content" id="req-inputs">
+      <div class="rider-table-container">
+        <table class="rider-table">
+          <thead>
+            <tr>
+              <th>CH</th>
+              <th>Entrada / Instrumento</th>
+              <th>Micrófono / Conexión</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="chan-badge">CH 01</span></td><td>Bombo</td><td>Kit de Batería</td></tr>
+            <tr><td><span class="chan-badge">CH 02</span></td><td>Caja</td><td>Kit de Batería</td></tr>
+            <tr><td><span class="chan-badge">CH 03</span></td><td>Hi-Hat</td><td>Kit de Batería</td></tr>
+            <tr><td><span class="chan-badge">CH 04</span></td><td>Ton</td><td>Kit de Batería</td></tr>
+            <tr><td><span class="chan-badge">CH 05</span></td><td>Floor (Toms)</td><td>Kit de Batería</td></tr>
+            <tr><td><span class="chan-badge">CH 06</span></td><td>Over (Aéreos)</td><td>Kit de Batería</td></tr>
+            <tr><td><span class="chan-badge">CH 07</span></td><td>Over Timbal</td><td>Mic Condensador</td></tr>
+            <tr><td><span class="chan-badge">CH 08</span></td><td>Timbal</td><td>Shure SM57</td></tr>
+            <tr><td><span class="chan-badge">CH 09</span></td><td>Conga High</td><td>Shure SM57</td></tr>
+            <tr><td><span class="chan-badge">CH 10</span></td><td>Conga Low</td><td>Shure SM57</td></tr>
+            <tr><td><span class="chan-badge">CH 11</span></td><td>Bajo</td><td>Caja Directa (DI)</td></tr>
+            <tr><td><span class="chan-badge">CH 12</span></td><td>Piano</td><td>Caja Directa (DI)</td></tr>
+            <tr><td><span class="chan-badge">CH 13</span></td><td>Guitarra</td><td>Línea XLR</td></tr>
+            <tr><td><span class="chan-badge">CH 14</span></td><td>Trompeta</td><td>Shure SM57</td></tr>
+            <tr><td><span class="chan-badge">CH 15</span></td><td>Saxo</td><td>Shure SM57</td></tr>
+            <tr><td><span class="chan-badge">CH 16</span></td><td>Trombón</td><td>Shure SM57</td></tr>
+            <tr><td><span class="chan-badge">CH 17</span></td><td>Talk Back</td><td>Shure SM58</td></tr>
+            <tr><td><span class="chan-badge">CH 18</span></td><td>Coro Bajo</td><td>Shure SM58 / E835</td></tr>
+            <tr><td><span class="chan-badge">CH 19</span></td><td>Voz</td><td>Shure SM58 / E835</td></tr>
+            <tr><td><span class="chan-badge">CH 20</span></td><td>Voz Líder</td><td>Shure SM58 / E835</td></tr>
+            <tr><td><span class="chan-badge">CH 21</span></td><td>Voz</td><td>Shure SM58 / E835</td></tr>
+          </tbody>
+        </table>
       </div>
-      <!-- Tarima -->
-      <div class="rider-card reveal">
-        <div class="rider-icon">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="2" y="14" width="20" height="6" rx="1"/>
-            <path d="M6 14V8M18 14V8M10 14V10M14 14V10"/>
-          </svg>
-        </div>
-        <div class="rider-h">Tarima & Espacio</div>
-        <ul class="rider-ul">
-          <li>Tarima mínima de 8m × 6m para acomodar los 11 músicos</li>
-          <li>Altura mínima de 0.6m del piso</li>
-          <li>Iluminación básica de escenario (PAR LED recomendado)</li>
-          <li>Acceso al escenario al menos 2 horas antes del show</li>
-          <li>Espacio de camerino o área de descanso para los músicos</li>
-        </ul>
-      </div>
-      <!-- Logística -->
-      <div class="rider-card reveal">
-        <div class="rider-icon">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/>
-            <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
-          </svg>
-        </div>
-        <div class="rider-h">Logística</div>
-        <ul class="rider-ul">
-          <li>Estacionamiento o acceso vehicular para descarga de equipos</li>
-          <li>Hidratación para los 11 músicos durante el evento</li>
-          <li>Acceso a toma eléctrica de 110V (mínimo 20A disponibles)</li>
-          <li>Coordinación previa con el productor del evento</li>
-        </ul>
-      </div>
-      <!-- Coordinación -->
-      <div class="rider-card reveal">
-        <div class="rider-icon">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
-          </svg>
-        </div>
-        <div class="rider-h">Coordinación</div>
-        <ul class="rider-ul">
-          <li>Reunión o llamada de coordinación previa al evento</li>
-          <li>Confirmación de set list y orden de canciones</li>
-          <li>Contacto directo con el productor o maestro de ceremonias</li>
-          <li>Señalización de horario de inicio y fin del show</li>
-        </ul>
+    </div>
+
+    <!-- TAB: Output List -->
+    <div class="tab-content" id="req-outputs">
+      <div class="rider-table-container">
+        <table class="rider-table">
+          <thead>
+            <tr>
+              <th>Auxiliar</th>
+              <th>Destino</th>
+              <th>Tipo de Monitoreo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="aux-badge">AUX 1</span></td><td>Front (Voces)</td><td>Monitor de Piso</td></tr>
+            <tr><td><span class="aux-badge">AUX 2</span></td><td>Side Field</td><td>Monitor en Stand</td></tr>
+            <tr><td><span class="aux-badge">AUX 3</span></td><td>In-Ear Voz (Líder / Coro)</td><td>Sistema In-Ear</td></tr>
+            <tr><td><span class="aux-badge">AUX 4</span></td><td>In-Ear Voz</td><td>Sistema In-Ear</td></tr>
+            <tr><td><span class="aux-badge">AUX 5</span></td><td>In-Ear Piano y Conga</td><td>Sistema In-Ear</td></tr>
+            <tr><td><span class="aux-badge">AUX 6</span></td><td>In-Ear Metales</td><td>Sistema In-Ear</td></tr>
+            <tr><td><span class="aux-badge">AUX 7</span></td><td>In-Ear Drum</td><td>Sistema P1</td></tr>
+            <tr><td><span class="aux-badge">AUX 8</span></td><td>In-Ear Guitarra</td><td>Sistema In-Ear</td></tr>
+            <tr><td><span class="aux-badge">AUX 9</span></td><td>In-Ear Bajo</td><td>Sistema In-Ear</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
     
     <div class="rider-note reveal">
-      <p>⚠️ <strong>Nota importante:</strong> El rider técnico es una guía de requerimientos mínimos. Cualquier modificación o adaptación debe coordinarse con <strong>Eduardo Caraballo</strong> antes de confirmar la contratación. E2 Live Music se reserva el derecho de ajustar el show según las condiciones técnicas del lugar.</p>
+      <p>⚠️ <strong>Nota importante:</strong> El rider técnico es una guía de requerimientos mínimos. Cualquier modificación o adaptación debe coordinarse previamente. E2 Live Music se reserva el derecho de ajustar el show según las condiciones técnicas del lugar.</p>
     </div>
   </div>
 </section>
@@ -666,7 +1185,7 @@ footer a:not(.f-logo):hover{color:var(--blue);}
         <div class="c-number">0412 094 3085</div>
         <a href="https://wa.me/584120943085?text=Hola%20Eduardo%2C%20me%20interesa%20contratar%20a%20E2%20Live%20Music%20para%20un%20evento." target="_blank" rel="noopener noreferrer" class="btn-wa">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Escribir por WhatsApp
+          Escribir por WhatsApp
         </a>
         
         <div class="socials">
@@ -729,6 +1248,45 @@ document.addEventListener("DOMContentLoaded", function() {
   });
   overlay.addEventListener("click", closeDrawer);
   drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", closeDrawer));
+
+  // Rider tabs switching
+  const tabButtons = document.querySelectorAll(".tab-btn");
+  const tabContents = document.querySelectorAll(".tab-content");
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetTab = btn.getAttribute("data-tab");
+      
+      tabButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      
+      tabContents.forEach(content => {
+        if (content.id === targetTab) {
+          content.classList.add("active");
+        } else {
+          content.classList.remove("active");
+        }
+      });
+    });
+  });
+
+  // Stage Plot mobile popover interaction
+  const performers = document.querySelectorAll(".stage-performer");
+  performers.forEach(perf => {
+    perf.addEventListener("click", (e) => {
+      const isActive = perf.classList.contains("popover-active");
+      performers.forEach(p => p.classList.remove("popover-active"));
+      if (!isActive) {
+        perf.classList.add("popover-active");
+      }
+      e.stopPropagation();
+    });
+  });
+
+  // Click outside to close all popovers
+  document.addEventListener("click", () => {
+    performers.forEach(p => p.classList.remove("popover-active"));
+  });
 });
 </script>
 
