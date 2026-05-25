@@ -57,7 +57,7 @@ backdrop-filter:blur(12px);}
 .nav-cta:hover{background:rgba(79,195,247,0.1);color:var(--blue)!important;}
 
 /* ── HERO ── */
-#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 100px;position:relative;}
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 100px;position:relative;overflow:hidden;}
 
 .hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;}
 .orb1{width:450px;height:450px;background:rgba(79,195,247,0.15);top:-100px;left:-150px;}
@@ -423,6 +423,132 @@ h2.s-title em{font-family:'Dancing Script',cursive;font-style:normal;background:
   font-family: 'Outfit', sans-serif;
 }
 .pop-line strong { color: var(--text); font-weight: 400; text-align: right; }
+
+/* Mobile Stage Details Panel */
+.stage-details-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .stage-details-mobile {
+    display: block;
+    margin-top: 24px;
+    background: rgba(15, 15, 26, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+    transition: border-color 0.3s;
+    position: relative;
+    z-index: 5;
+  }
+  .stage-details-mobile.active {
+    border-color: var(--blue);
+    box-shadow: 0 0 15px rgba(79, 195, 247, 0.15);
+  }
+  .sd-placeholder {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--dim);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .sd-placeholder svg {
+    color: var(--blue);
+    flex-shrink: 0;
+  }
+  .sd-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .sd-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    color: var(--dim);
+    font-family: 'Outfit', sans-serif;
+    border-bottom: 1px dashed rgba(255,255,255,0.03);
+    padding-bottom: 6px;
+  }
+  .sd-line:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .sd-line strong {
+    color: var(--text);
+    font-weight: 400;
+    text-align: right;
+  }
+  /* Hide floating tooltips on mobile since we have the bottom panel */
+  .perf-popover {
+    display: none !important;
+  }
+
+  /* Responsive Stage Plot */
+  .stage-plot-container {
+    padding: 20px 12px;
+  }
+  .stage-floor {
+    min-height: auto;
+    padding: 35px 8px 15px;
+    gap: 24px;
+  }
+  .stage-floor::before {
+    top: 10px;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+  }
+  .stage-row {
+    gap: 12px;
+    justify-content: center;
+  }
+  .stage-row.back {
+    padding-bottom: 24px;
+  }
+  .stage-performer {
+    min-width: 120px;
+    flex: 1 1 calc(50% - 12px);
+    max-width: 150px;
+    padding: 12px 8px;
+  }
+  .perf-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .perf-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .perf-name {
+    font-size: 0.65rem;
+  }
+  .perf-badge {
+    font-size: 0.55rem;
+    padding: 1px 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stage-performer {
+    min-width: 110px;
+    max-width: none;
+    flex: 1 1 calc(50% - 8px);
+  }
+  .stage-row {
+    gap: 8px;
+  }
+}
 
 .rider-note{margin-top:40px;padding:24px 32px;border-radius:12px;background:rgba(79,195,247,0.05);border:1px solid var(--blue);}
 .rider-note p{font-family:'Outfit',sans-serif;font-size:1rem;font-weight:300;color:var(--dim);line-height:1.6;}
@@ -806,7 +932,13 @@ footer a:not(.f-logo):hover{color:var(--blue);}
           <path d="M48 28 v 12 m -6 8 l 6 -8 l 6 8" stroke="#4fc3f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div class="rep-h">Música Bailable</div>
-      <section id="rider">
+        <div class="rep-d">Merengue, cumbia y todo lo que mueve a cualquier pista</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rider">
   <div class="container">
     <div class="section-tag reveal">Rider Técnico</div>
     <h2 class="s-title reveal">Lo que <em>necesitamos</em></h2>
@@ -1098,6 +1230,22 @@ footer a:not(.f-logo):hover{color:var(--blue);}
             </div>
           </div>
         </div>
+        
+        <!-- Panel de detalles para dispositivos móviles -->
+        <div class="stage-details-mobile" id="stage-details-mobile">
+          <div class="sd-placeholder">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 16v-4M12 8h.01"/>
+            </svg>
+            <span>Toca a un músico en la tarima para ver sus detalles técnicos.</span>
+          </div>
+          <div class="sd-content" style="display: none;">
+            <h4 class="sd-title"></h4>
+            <div class="sd-body"></div>
+          </div>
+        </div>
+        
       </div>
     </div>
 
@@ -1272,12 +1420,48 @@ document.addEventListener("DOMContentLoaded", function() {
 
   // Stage Plot mobile popover interaction
   const performers = document.querySelectorAll(".stage-performer");
+  const mobileDetails = document.getElementById("stage-details-mobile");
+
+  function updateMobileDetails(perf) {
+    if (!mobileDetails) return;
+    const placeholder = mobileDetails.querySelector(".sd-placeholder");
+    const content = mobileDetails.querySelector(".sd-content");
+    const titleEl = mobileDetails.querySelector(".sd-title");
+    const bodyEl = mobileDetails.querySelector(".sd-body");
+
+    if (perf) {
+      const popover = perf.querySelector(".perf-popover");
+      if (popover) {
+        const title = popover.querySelector(".pop-title").innerText;
+        const lines = Array.from(popover.querySelectorAll(".pop-line")).map(line => line.innerHTML);
+        
+        titleEl.innerText = title;
+        bodyEl.innerHTML = lines.map(line => `<div class="sd-line">${line}</div>`).join('');
+        
+        placeholder.style.display = "none";
+        content.style.display = "block";
+        mobileDetails.classList.add("active");
+      }
+    } else {
+      placeholder.style.display = "flex";
+      content.style.display = "none";
+      mobileDetails.classList.remove("active");
+    }
+  }
+
   performers.forEach(perf => {
     perf.addEventListener("click", (e) => {
       const isActive = perf.classList.contains("popover-active");
       performers.forEach(p => p.classList.remove("popover-active"));
       if (!isActive) {
         perf.classList.add("popover-active");
+        if (window.innerWidth <= 768) {
+          updateMobileDetails(perf);
+        }
+      } else {
+        if (window.innerWidth <= 768) {
+          updateMobileDetails(null);
+        }
       }
       e.stopPropagation();
     });
@@ -1286,6 +1470,9 @@ document.addEventListener("DOMContentLoaded", function() {
   // Click outside to close all popovers
   document.addEventListener("click", () => {
     performers.forEach(p => p.classList.remove("popover-active"));
+    if (window.innerWidth <= 768) {
+      updateMobileDetails(null);
+    }
   });
 });
 </script>
