@@ -286,7 +286,7 @@ h2.s-title em{font-family:'Dancing Script',cursive;font-style:normal;background:
   border-radius: 20px;
   padding: 40px;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: inset 0 0 40px rgba(0,0,0,0.8);
 }
 .stage-floor {
@@ -601,6 +601,86 @@ footer a:not(.f-logo):hover{color:var(--blue);}
 .nav-drawer a:hover{color:var(--text);}
 .nav-drawer .nav-cta{border:1px solid var(--blue);border-radius:6px;text-align:center;padding:14px 0;margin-top:20px;color:var(--blue)!important;border-bottom:none;}
 .nav-drawer .nav-cta:hover{background:rgba(79,195,247,0.1);}
+
+/* Align leftmost/rightmost performer popovers to avoid container clipping */
+.stage-row .stage-performer:first-child .perf-popover {
+  left: 0;
+  transform: translateY(10px);
+}
+.stage-row .stage-performer:first-child:hover .perf-popover,
+.stage-row .stage-performer:first-child.popover-active .perf-popover {
+  transform: translateY(0);
+}
+.stage-row .stage-performer:last-child .perf-popover {
+  left: auto;
+  right: 0;
+  transform: translateY(10px);
+}
+.stage-row .stage-performer:last-child:hover .perf-popover,
+.stage-row .stage-performer:last-child.popover-active .perf-popover {
+  transform: translateY(0);
+}
+
+/* Tablet and Laptop Media Queries (769px to 1024px) */
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 20px;
+  }
+  nav {
+    padding: 20px 32px;
+  }
+  .banda-layout {
+    gap: 40px;
+  }
+  .rep-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .stage-row {
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+  .stage-floor {
+    min-height: auto;
+    padding: 40px 16px 20px;
+    gap: 30px;
+  }
+  .stage-performer {
+    min-width: 100px;
+    padding: 12px 10px;
+    gap: 6px;
+  }
+  .perf-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .perf-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .perf-name {
+    font-size: 0.65rem;
+  }
+  .perf-badge {
+    font-size: 0.55rem;
+    padding: 1px 4px;
+  }
+  .perf-popover {
+    width: 190px;
+    padding: 12px;
+    bottom: 105%;
+  }
+  .pop-title {
+    font-size: 0.7rem;
+    margin-bottom: 8px;
+  }
+  .pop-line {
+    font-size: 0.7rem;
+    margin-bottom: 4px;
+  }
+}
 
 /* ── RESPONSIVE ── */
 @media(max-width:900px){
